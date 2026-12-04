@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:22:28 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:22:29 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:28:30 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class ShrubberyCreationForm : public AForm
 		ShrubberyCreationForm &operator=(const ShrubberyCreationForm &other);
 		~ShrubberyCreationForm();
 
-        class OpenFileExeption : public std::exception
+        class OpenFileException : public std::exception
 		{
 			public:
 				virtual const char *what() const throw();

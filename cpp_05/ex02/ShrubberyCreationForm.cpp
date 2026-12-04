@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:22:24 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:22:25 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:30:01 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,12 @@ ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string target) : AForm("ShrubberyCreationForm", 145, 137), _target(target) {}
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other) : AForm(other.getName(), other.getGradeToSign(), other.getGradeToExecute()), _target(other._target) {}
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other) : AForm(other), _target(other._target) {}
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other) {
     if (this != &other) {
+        AForm::operator=(other);
         _target = other._target;
-        setIsSigned(other.getIsSigned());
     }
     return (*this);
 }
@@ -34,7 +34,7 @@ void ShrubberyCreationForm::performAction() const {
     std::ofstream outfile((_target + "_shrubbery").c_str());
 
     if (!outfile.is_open()) {
-        throw OpenFileExeption();
+        throw OpenFileException();
     }
 
     outfile
@@ -68,9 +68,12 @@ void ShrubberyCreationForm::performAction() const {
         << "                |_________|\n";
 
     outfile.close();
+
+    if (outfile.fail())
+        throw OpenFileException();
 }
 
-const char *ShrubberyCreationForm::OpenFileExeption::what() const throw()
+const char *ShrubberyCreationForm::OpenFileException::what() const throw()
 {
 	return ("Could not open and write the file!");
 }

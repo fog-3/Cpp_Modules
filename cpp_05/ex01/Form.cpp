@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:21:16 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:21:17 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:55:36 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,13 @@
 Form::Form() : _name("Default"), _isSigned(false), _gradeToSign(150), _gradeToExecute(150) {}
 
 // Parameter constructor
-Form::Form(std::string const name, int gradeToSign, int gradeToExecute) : _name(name), _isSigned(false), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) {}
+Form::Form(std::string const name, int gradeToSign, int gradeToExecute) : _name(name), _isSigned(false), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute) {
+    if (_gradeToSign < 1 || _gradeToExecute < 1)
+        throw Form::GradeTooHighException();
+
+    if (_gradeToSign > 150 || _gradeToExecute > 150)
+        throw Form::GradeTooLowException();
+}
 
 // Copy constructor
 Form::Form(Form const &other) : _name(other._name), _isSigned(other._isSigned), _gradeToSign(other._gradeToSign), _gradeToExecute(other._gradeToExecute) {}

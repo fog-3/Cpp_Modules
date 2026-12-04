@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:21:36 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:21:37 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:32:59 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ class AForm
 		AForm(const std::string name, const int gradeToSign, const int gradeToExecute);
 		AForm(const AForm &other);
 		AForm &operator=(const AForm &other);
-		~AForm();
+		virtual ~AForm();
 
 		// Member fonctions
 		void			beSigned(const Bureaucrat &bureaucrat);

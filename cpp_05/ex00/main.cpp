@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:20:55 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:20:56 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:44:12 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,15 @@ int main() {
         Bureaucrat b4("David", 1);
         std::cout << b4 << std::endl;
         b4.incrementGrade(); // It should throw an exception
+    } catch (std::exception &e) {
+        std::cout << "Exception caught: " << e.what() << std::endl;
+    }
+
+    std::cout << "\n--- Test 5: Decrement overflow ---" << std::endl;
+    try {
+        Bureaucrat b5("Caroline", 150);
+        std::cout << b5 << std::endl;
+        b5.decrementGrade(); // It should throw an exception
     } catch (std::exception &e) {
         std::cout << "Exception caught: " << e.what() << std::endl;
     }

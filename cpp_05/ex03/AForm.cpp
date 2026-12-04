@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:30:14 by fernando          #+#    #+#             */
-/*   Updated: 2026/11/23 17:22:35 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:00:29 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ const char* AForm::GradeTooLowException::what() const throw() {
 
 const char *AForm::IsNotSignedException::what() const throw()
 {
-	return ("Form can not be executed, because it is not signed!");
+	return ("Form is not signed!");
 }
 
 // Overload of the insertion operator

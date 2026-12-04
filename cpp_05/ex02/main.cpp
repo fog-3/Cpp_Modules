@@ -6,12 +6,13 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:21:46 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:21:47 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:21:41 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include <iostream>
+#include <ctime>
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 #include "ShrubberyCreationForm.hpp"
@@ -19,6 +20,7 @@
 #include "PresidentialPardonForm.hpp"
 
 int main() {
+    std::srand(std::time(NULL));
     std::cout << "\n========== CPP05 EX02 TESTS ==========\n";
 
     try {
@@ -48,7 +50,7 @@ int main() {
         std::cout << robot << std::endl;
         manager.signForm(robot);     // Should succeed
         manager.executeForm(robot);  // Should fail
-        boss.executeForm(robot);     // Should succeed (50%)
+        boss.executeForm(robot);     // Should succeed (50% chance)
 
         // Multiple executions to test randomness
         std::cout << "\n--- ROBOTOMY RANDOMNESS ---\n";

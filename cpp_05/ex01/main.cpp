@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:21:24 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:21:25 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/03 20:13:28 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int main() {
         boss.signForm(contract);
         std::cout << contract << std::endl;
 
-        // Attempt to sign a form that is already signed
+        // Attempt to sign a form that is already signed (the subject doesn't specify anything)
         boss.signForm(contract);
 
     } catch (std::exception &e) {

@@ -6,12 +6,13 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:23:01 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:23:02 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:16:05 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include <iostream>
+#include <ctime>
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 #include "Intern.hpp"
@@ -20,6 +21,7 @@
 #include "PresidentialPardonForm.hpp"
 
 int main() {
+    std::srand(std::time(NULL));
     std::cout << "\n========== CPP05 EX03 TESTS ==========\n";
 
     Intern intern;

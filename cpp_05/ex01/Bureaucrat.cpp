@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:21:10 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/11/23 17:21:11 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/03 20:05:26 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,10 +65,10 @@ void Bureaucrat::decrementGrade() {
 void Bureaucrat::signForm(Form &form) {
     try {
         form.beSigned(*this);
+        std::cout << _name << " signed " << form.getName() << std::endl;
     } catch (std::exception &e) {
         std::cout << _name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
     }
-    std::cout << _name << " signed " << form.getName() << std::endl;
 }
 
 // Exceptions
