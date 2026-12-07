@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   TypeDetector.cpp                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:56:31 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/03 19:35:11 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/06 09:53:02 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,9 @@ static bool isChar(const std::string& str) {
 	size_t len = str.length();
 
     if (len == 1 && !std::isdigit(
-        static_cast<unsigned char>(str[0])))
-        return true;
+        static_cast<unsigned char>(str[0]))) {       
+            return true;
+    }
 	if (len == 3 && str[0] == '\'' && str[2] == '\'')
 		return true;
 	return false;
@@ -57,14 +58,12 @@ static bool isDecimal(const std::string& str) {
 	bool hasDot = false;
 	bool hasDigit = false;
 
-    if (str.empty())
-        return false;
+    if (str.empty()) return false;
 
 	if (str[i] == '+' || str[i] == '-')
 		i++;
 
-	if (i == str.length())
-		return false;
+	if (i == str.length()) return false;
 
 	while (i < str.length())
 	{
@@ -85,11 +84,9 @@ static bool isDecimal(const std::string& str) {
 }
 
 static bool isFloat(const std::string& str) {
-    if (str.empty())
-        return false;
+    if (str.empty()) return false;
 
-	if (str[str.length() - 1] != 'f')
-        return false;
+	if (str[str.length() - 1] != 'f') return false;
 
     return isDecimal(str.substr(0, str.length() - 1));
 }

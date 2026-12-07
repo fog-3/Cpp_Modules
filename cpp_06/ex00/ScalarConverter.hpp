@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:52:23 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/03 17:45:01 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/06 10:46:41 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,13 @@
 # include <cstdlib>
 # include <limits>
 # include <cmath>
+#include <cerrno>
 
 # define MIN_INT std::numeric_limits<int>::min() //-2147483648
 # define MAX_INT std::numeric_limits<int>::max() //2147483647
-# define MIN_FLOAT std::numeric_limits<float>::min() //-3.40282e+38
+# define MIN_FLOAT (-std::numeric_limits<float>::max()) //-3.40282e+38
 # define MAX_FLOAT std::numeric_limits<float>::max() //3.40282e+38
-# define MIN_DOUBLE std::numeric_limits<double>::min() //-1.79769e+308
+# define MIN_DOUBLE (-std::numeric_limits<double>::max()) //-1.79769e+308
 # define MAX_DOUBLE std::numeric_limits<double>::max() //1.79769e+308
 
 enum    LiteralType

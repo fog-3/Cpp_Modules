@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Converters.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:56:28 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/04 11:14:01 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/06 09:50:02 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,14 @@ void	printSpecial(const std::string& str)
 	}
 }
 
+void	printImpossible()
+{
+	std::cout << "char: impossible" << std::endl;
+	std::cout << "int: impossible" << std::endl;
+	std::cout << "float: impossible" << std::endl;
+	std::cout << "double: impossible" << std::endl;
+}
+
 void	convertChar(const std::string& str)
 {
 	char	c = 0;
@@ -62,82 +70,141 @@ void	convertInt(const std::string& str)
 	errno = 0;
 	long l = std::strtol(str.c_str(), &end, 10);
 
-	std::cout << "int: ";
-	if (l < MIN_INT || l > MAX_INT)
-		std::cout << "impossible" << std::endl;
-	else
-		std::cout	<< static_cast<int>(l) << std::endl;
+	if (end == str.c_str() || *end != '\0')
+	{
+		printImpossible();
+		return;
+	}
+
+	if (errno == ERANGE || l < MIN_INT || l > MAX_INT)
+	{
+		convertDouble(str);
+		return;
+	}
+
+	int value = static_cast<int>(l);
 	
 	std::cout << "char: ";
-	if (l < 0 || l > 127)
+	if (value < 0 || value > 127)
 		std::cout << "impossible" << std::endl;
 	else
 	{
-		if (std::isprint(static_cast<unsigned char>(l)))
-			std::cout << "'" << static_cast<char>(l) << "'" << std::endl;
+		if (std::isprint(static_cast<unsigned char>(value)))
+			std::cout << "'" << static_cast<char>(value) << "'" << std::endl;
 		else
 			std::cout << "Non displayable" << std::endl;
 	}
-	std::cout << "float: " << static_cast<float>(l) << ".0f" << std::endl;
-	std::cout << "double: " << static_cast<double>(l) << ".0" << std::endl;
+	std::cout << "int: " << value << std::endl;
+	std::cout << std::fixed << std::setprecision(1);
+	std::cout << "float: " << static_cast<float>(value) << "f" << std::endl;
+	std::cout << "double: " << static_cast<double>(value) << std::endl;
 }
 
 void	convertFloat(const std::string& str)
 {
-	float	f = std::atof(str.c_str());
-	bool	tolerance = std::fabs(f - static_cast<int>(f)) < 0.0000000000001;
+	char* end = NULL;
+
+	errno = 0;
+	double parsed = std::strtod(str.c_str(), &end);
+
+	if (errno == ERANGE || end == str.c_str()
+		|| *end != 'f' || *(end + 1) != '\0')
+	{
+		printImpossible();
+		return;
+	}
+
+	if (parsed < MIN_FLOAT || parsed > MAX_FLOAT)
+	{
+		printImpossible();
+		return;
+	}
+
+	float f = static_cast<float>(parsed);
+	bool isWhole = (std::floor(f) == f);
 
 	std::cout << "char: ";
 	if (f < 0 || f > 127)
 		std::cout << "impossible" << std::endl;
 	else
 	{
-		if (isprint(f))
+		if (std::isprint(static_cast<unsigned char>(f)))
 			std::cout << "'" << static_cast<char>(f) << "'" << std::endl;
 		else 
 			std::cout << "Non displayable" << std::endl;
 	}
+	
 	std::cout << "int: ";
-	if (static_cast<long>(f) < MIN_INT || static_cast<long>(f) > MAX_INT)
+	if (static_cast<double>(f) < MIN_INT
+		|| static_cast<double>(f) > MAX_INT)
 		std::cout << "impossible" << std::endl;
 	else
 		std::cout << static_cast<int>(f) << std::endl;
-	std::cout << "float: ";
-	if (f < MIN_FLOAT || f > MAX_FLOAT)
-		std::cout << "impossible" << std::endl;
-	else
-		std::cout << f << (tolerance ? ".0f" : "f") << std::endl;
-	std::cout << "double: " << static_cast<double>(f) << (tolerance ? ".0" : "") << std::endl;
+	
+	if (isWhole)
+	    std::cout << std::fixed << std::setprecision(1);
+
+	std::cout << "float: " << f << "f" << std::endl;
+	std::cout << "double: " << static_cast<double>(f) << std::endl;
 }
 
 void	convertDouble(const std::string& str)
 {
-	double		d = std::atof(str.c_str());
-	bool		tolerance = std::fabs(d - static_cast<int>(d)) < 0.0000000000001;
+	char* end = NULL;
 
+	errno = 0;
+	double d = std::strtod(str.c_str(), &end);
+
+	if (errno == ERANGE || end == str.c_str() || *(end) != '\0')
+	{
+		printImpossible();
+		return;
+	}
+
+	if (d < MIN_DOUBLE || d > MAX_DOUBLE)
+	{
+		printImpossible();
+		return;
+	}
+	
+	bool isWhole = (std::floor(d) == d);
+	
 	std::cout << "char: ";
 	if (d < 0 || d > 127)
 		std::cout << "impossible" << std::endl;
 	else
 	{
-		if (isprint(d))
+		if (std::isprint(static_cast<unsigned char>(d)))
 			std::cout << "'" << static_cast<char>(d) << "'" << std::endl;
 		else 
 			std::cout << "Non displayable" << std::endl;
 	}
+
 	std::cout << "int: ";
 	if (d < MIN_INT || d > MAX_INT)
 		std::cout << "impossible" << std::endl;
 	else
 		std::cout << static_cast<int>(d) << std::endl;
+
 	std::cout << "float: ";
 	if (d < MIN_FLOAT || d > MAX_FLOAT)
 		std::cout << "impossible" << std::endl;
 	else
-		std::cout << static_cast<float>(d) << (tolerance ? ".0f" : "f") << std::endl;
+	{
+		float f = static_cast<float>(d);
+
+		if (std::floor(f) == f)
+			std::cout << std::fixed << std::setprecision(1);
+
+		std::cout << f << "f" << std::endl;
+	}
+
+	std::cout.unsetf(std::ios::floatfield);
+	std::cout << std::setprecision(6);
+
 	std::cout << "double: ";
-	if (d < MIN_DOUBLE || d > MAX_DOUBLE)
-		std::cout << "impossible" << std::endl;
-	else
-		std::cout << d << std::endl;
+	if (isWhole)
+		std::cout << std::fixed << std::setprecision(1);
+
+	std::cout << d << std::endl;
 }

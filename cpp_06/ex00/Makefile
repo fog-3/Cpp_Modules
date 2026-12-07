@@ -1,4 +1,4 @@
-SRC = main.cpp ScalarConverter.cpp
+SRC = main.cpp ScalarConverter.cpp TypeDetector.cpp Converters.cpp
 OBJ = $(SRC:.cpp=.o)
 CC = g++
 RM = rm -f
