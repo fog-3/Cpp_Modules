@@ -3,10 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   Base.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:47:09 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/03 17:47:10 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:32:52 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef BASE_HPP
+#define BASE_HPP
+
+class Base
+{
+    public:
+        virtual ~Base();
+};
+
+#endif

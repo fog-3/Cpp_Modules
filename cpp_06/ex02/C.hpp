@@ -3,10 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   C.hpp                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:48:49 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/03 17:48:50 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:56:33 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef C_HPP
+#define C_HPP
+
+#include "Base.hpp"
+
+class C : public Base
+{
+};
+
+#endif

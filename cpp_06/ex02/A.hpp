@@ -3,10 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   A.hpp                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fernando <fernando@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:48:55 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/03 17:48:56 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:56:24 by fernando         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef A_HPP
+#define A_HPP
+
+#include "Base.hpp"
+
+class A : public Base
+{
+};
+
+#endif
