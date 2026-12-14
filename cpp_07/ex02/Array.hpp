@@ -6,7 +6,7 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:37:40 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/14 16:37:41 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:52:37 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <cstdlib>
 #include <exception>
 #include <iostream>
-#include <stdint.h>
+#include <stdexcept>
 #include <string>
 
 template <typename T>
@@ -37,7 +37,7 @@ public:
 	T &operator[](unsigned int index);
 	const T &operator[](unsigned int index) const;
 
-	uint32_t size() const;
+	unsigned int size() const;
 };
 
 template <typename T>
@@ -93,7 +93,16 @@ T& Array<T>::operator[](unsigned int index){
 }
 
 template <typename T>
-uint32_t Array<T>::size() const {
+const T& Array<T>::operator[](unsigned int index) const
+{
+    if (index >= _length)
+        throw std::out_of_range("Index out of bounds");
+
+    return _array[index];
+}
+
+template <typename T>
+unsigned int Array<T>::size() const {
 	return this->_length;
 }
 
