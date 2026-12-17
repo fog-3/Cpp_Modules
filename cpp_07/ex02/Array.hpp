@@ -6,17 +6,15 @@
 /*   By: fosuna-g <fosuna-g@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:37:40 by fosuna-g          #+#    #+#             */
-/*   Updated: 2026/12/14 18:52:37 by fosuna-g         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:56:19 by fosuna-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-#include <cstdlib>
-#include <exception>
+#include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <string>
 
 template <typename T>
 class Array
@@ -71,7 +69,7 @@ Array<T>& Array<T>::operator=(const Array<T>& src)
             for (unsigned int i = 0; i < src._length; i++)
                 newArray[i] = src._array[i];
         }
-        catch (std::exception& e)
+        catch (...)
         {
             delete[] newArray;
             throw;
@@ -98,7 +96,7 @@ const T& Array<T>::operator[](unsigned int index) const
     if (index >= _length)
         throw std::out_of_range("Index out of bounds");
 
-    return _array[index];
+    return this->_array[index];
 }
 
 template <typename T>
